@@ -172,6 +172,23 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 .hero.go .stage img{scale:1;opacity:1;transition:scale 2.6s cubic-bezier(.2,.8,.2,1),opacity 1.2s;animation:glowin 2.8s ease-out}
 @keyframes glowin{from{box-shadow:0 0 90px 12px #d6b477bb}}
 @media(max-width:600px){.hero>.stage{width:100vw}.stage img{border-inline:0}}
+/* unified hero: photo + details + countdown on one page */
+.hero{display:grid;grid-template-columns:100%;align-items:start;justify-content:stretch;min-height:0;padding:calc(48px + env(safe-area-inset-top,0px)) 0 0;
+  --ph:min(calc(100vw / var(--ar,.75)),calc(100svh - 64px))}
+.hero>.stage{grid-area:1/1;align-self:start;margin:0;width:100%}
+.hero>.hinfo{grid-area:1/1;align-self:end;z-index:2}
+.hinfo::before{content:"";display:block;height:calc(var(--ph)*.5)}
+.stage img{width:min(100%,calc(var(--ph)*var(--ar,.75)));border:0;box-shadow:none}
+.hin{padding:4.5rem 18px 1.6rem;background:linear-gradient(rgba(74,9,32,0),rgba(74,9,32,.82) 38%,#4A0920 92%)}
+#hSub{display:none}
+.hero h1{margin:0}
+.hero .names{font-size:clamp(2.6rem,12.5vw,4.8rem);margin-top:.2rem}
+.hero .num{font-size:clamp(1.4rem,6vw,2.2rem);margin-top:.3rem}
+.hero .det{margin-top:.3rem;line-height:1.7}
+.hero .clock{margin-top:1rem}
+.hero .clock b{font-size:clamp(1.8rem,9vw,2.9rem)}
+.hero .clock div{padding:.5rem 0 .4rem}
+@media(min-width:900px){.hero .names{font-size:5.6rem}.hero .clock{max-width:520px}}
 /* horizontal album */
 .rail{position:relative;margin:2rem -22px 0}
 .alb{--cw:min(72vw,330px);position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:16px calc(50% - var(--cw)/2) 26px}
@@ -211,6 +228,51 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 @keyframes fd{from{opacity:0;transform:scale(.96)}}
 #lb button{position:absolute;width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;background:#0006;color:#fff;font-size:1.7rem;cursor:pointer}
 #lb .x{top:12px;right:12px}#lb .p{left:10px;bottom:16px}#lb .n{right:10px;bottom:16px}
+
+/* =====================================================================
+   POSTER HERO: the whole photo stays visible and bright.
+   Text sits in the top and bottom margins of the photo with only a
+   very light gradient for readability.
+   ===================================================================== */
+.hero::before{background:none}
+.hero>.hbg{filter:blur(26px) brightness(.8) saturate(1.1)}
+.hinfo::before{display:none}
+.hero>.hinfo{align-self:stretch;justify-self:center;width:min(100%,calc(var(--ph)*var(--ar,.75)));display:flex;flex-direction:column}
+.hin{flex:1;display:flex;flex-direction:column;padding:clamp(14px,3.5vw,28px) 16px clamp(12px,3vw,22px);
+  background:linear-gradient(rgba(30,4,14,.38),rgba(30,4,14,0) 24%,rgba(30,4,14,0) 58%,rgba(30,4,14,.48));
+  text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.hero h1{font-size:clamp(.8rem,3.2vw,1.1rem);letter-spacing:.34em}
+.hero .names{font-size:clamp(2.1rem,9.5vw,3.6rem);margin-top:.1rem}
+.hero .num{margin-top:auto;font-size:clamp(1.05rem,4.4vw,1.6rem)}
+.hero .det{font-size:.6rem;line-height:1.6;margin-top:.2rem}
+.hero .clock{gap:6px;max-width:340px;margin-top:.7rem}
+.hero .clock div{background:transparent;border-color:#d6b477cc;box-shadow:none;padding:.3rem 0 .25rem}
+.hero .clock b{font-size:clamp(1.2rem,6vw,1.9rem)}
+.hero .clock small{font-size:.5rem}
+.hero .cmsg{font-size:1.1rem;margin-top:.6rem}
+@media(min-width:900px){.hero .names{font-size:4.2rem}.hero .clock{max-width:380px}}
+
+/* =====================================================================
+   SAVE THE DATE: calendar page with a heart on the wedding day
+   ===================================================================== */
+.sec.day{position:relative;isolation:isolate;color:var(--ivory);background-color:#120408;background-image:var(--bg,none);background-size:cover;background-position:center}
+.sec.day::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,2,6,.74)}
+.day .lab{color:var(--gold)}
+.std{font:500 clamp(2rem,9vw,3.4rem)/1.1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);max-width:420px;margin:2.2rem auto 0;row-gap:.3rem}
+.cal>span{position:relative;display:grid;place-items:center;height:50px;font:400 1.05rem var(--sans);letter-spacing:.06em;color:#fffc}
+.cal .dow{height:auto;color:#fff9;padding-bottom:.9rem;letter-spacing:.14em;font-size:.62rem}
+.cal .hit{color:var(--gold);font-weight:500}
+.cal .hit svg{position:absolute;width:64px;height:58px;left:50%;top:50%;translate:-50% -50%;fill:none;stroke:var(--gold);stroke-width:1.6;filter:drop-shadow(0 0 6px #d6b47788);animation:beat 2.6s ease-in-out infinite}
+.cal .hit b{position:relative;font:inherit}
+.cdate{margin-top:2.2rem;font:400 clamp(1.05rem,4.8vw,1.6rem)/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.gline{width:min(62%,260px);height:3px;margin:1rem auto 2.2rem;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.day .facts small{color:var(--gold)}
+.day .facts strong{color:#fff}
+.day .btn{border-color:var(--gold);color:var(--gold)}
+.day .btn.solid{background:var(--gold);color:var(--wine)}
+.day .btn:hover{background:var(--ivory);color:var(--wine)}
+.day .cardbox .lab{color:var(--gold)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
 </style>
@@ -259,19 +321,16 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 <main id="main">
   <header class="hero" id="home">
     <div class="hbg" id="hbg" aria-hidden="true"></div>
-    <div class="st" style="--d:.1s">
-      <h1 id="hHead"></h1>
+    <div class="stage st" id="hStage" style="--d:.2s"><img id="hImg" alt="" decoding="async"></div>
+    <div class="hinfo"><div class="hin">
+      <h1 class="st" style="--d:.5s" id="hHead"></h1>
       <p class="up sub" id="hSub"></p>
-    </div>
-    <div class="stage st" id="hStage" style="--d:.35s"><img id="hImg" alt="" decoding="async"></div>
-    <svg class="palm st" style="--d:1.6s" viewBox="0 0 60 90" aria-hidden="true"><g fill="none" stroke="#D6B477" stroke-width="2.2" stroke-linecap="round"><path d="M30 62V30"/><path d="M30 30C20 18 8 20 3 28M30 30C22 14 14 8 6 8M30 30C32 12 40 6 50 8M30 30C40 18 52 20 57 28M30 30V4"/></g><path d="M17 62h26l-3 24H20z" fill="#8B1235" stroke="#D6B477"/><path d="M19 71h22" stroke="#D6B477" fill="none"/></svg>
-    <div>
-      <h2 class="names st" style="--d:.5s" id="hNames"></h2>
-      <p class="num st" id="hNum" style="--d:.7s"></p>
-      <p class="up det st" style="--d:.9s"><span id="hDate"></span><span class="g" id="hPlace"></span><span id="hAddr"></span></p>
-      <div class="clock st" style="--d:1.3s" role="timer"></div>
+      <h2 class="names st" style="--d:.7s" id="hNames"></h2>
+      <p class="num st" id="hNum" style="--d:.9s"></p>
+      <p class="up det st" style="--d:1.1s"><span id="hDate"></span><span class="g" id="hPlace"></span><span id="hAddr"></span></p>
+      <div class="clock st" style="--d:1.4s" role="timer"></div>
       <p class="cmsg" hidden></p>
-    </div>
+    </div></div>
   </header>
 
   <section id="letter" class="sec blush">
@@ -322,13 +381,15 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
     </div>
   </section>
 
-  <section id="day" class="sec">
+  <!-- SAVE THE DATE (calendar style) -->
+  <section id="day" class="sec day">
     <div class="w">
-      <p class="up lab">Save the date</p>
-      <h2>The Day</h2>
-      <div class="sep" aria-hidden="true">◆</div>
+      <h2 class="std">Save the Date</h2>
+      <div class="cal" id="cal" role="img" aria-label="Calendar of the wedding month"></div>
+      <p class="cdate" id="cDate"></p>
+      <div class="gline" aria-hidden="true"></div>
       <div class="facts" id="facts"></div>
-      <div class="clock lt" role="timer" style="margin-top:1.6rem"></div>
+      <div class="clock" role="timer" style="margin-top:1.6rem"></div>
       <p class="cmsg" hidden></p>
       <div class="acts">
         <a class="btn solid" id="mapLink" target="_blank" rel="noopener"></a>
@@ -513,12 +574,13 @@ function render(cfg){
 
   /* hero */
   S('hHead',hero.heading||ev.title);S('hSub',hero.subheading);setNames('hNames',cfg.names);
-  S('hDate',[f.date,ev.altDate].filter(Boolean).join(' · '));S('hNum',f.num);
+  S('hDate',[ev.dateText||(f.day&&f.dm?f.day+', '+f.dm:f.date),ev.altDate].filter(Boolean).join(' · '));S('hNum',f.num);
   S('hPlace',[f.time,ev.venue].filter(Boolean).join(' · '));S('hAddr',ev.address);
   const hp=safe(hero.image||cfg.gallery?.[0]?.src);
   if(hp){const hi2=$('#hImg');hi2.alt=cfg.names;hi2.onerror=()=>$('#hStage').remove();
-    hi2.onload=()=>$('#hStage').style.setProperty('--ar',(hi2.naturalWidth/hi2.naturalHeight).toFixed(4));
-    $('.inner').style.backgroundImage=`url("${hp}")`;hi2.src=hp;$('#hbg').style.backgroundImage=`url("${hp}")`}else $('#hStage').remove();
+    hi2.onload=()=>$('#home').style.setProperty('--ar',(hi2.naturalWidth/hi2.naturalHeight).toFixed(4));
+    $('.inner').style.backgroundImage=`url("${hp}")`;hi2.src=hp;$('#hbg').style.backgroundImage=`url("${hp}")`;
+    $('#day').style.setProperty('--bg',`url("${hp}")`)}else $('#hStage').remove();
 
   /* letter */
   S('lLab',T(cfg.cover?.eyebrow));S('lTitle',T(hi.title));S('lText',T(hi.text));
@@ -538,14 +600,13 @@ function render(cfg){
   (cfg.messages||[]).forEach(m=>$('#quotes').append(h('blockquote',{className:'quote rv'},T(m.text),m.by&&h('cite',{textContent:'— '+m.by}))));
   (cfg.videos||[]).forEach(v=>$('#videos').append(vid(v)));
 
-  /* the day */
-  [['Day',f.day],['Date',f.dm],['Time',f.time],['Venue',[ev.venue,ev.address].filter(Boolean).join('\n')]].filter(x=>x[1])
+  /* the day (date is shown in the calendar above, so only time + venue here) */
+  [['Time',f.time],['Venue',[ev.venue,ev.address].filter(Boolean).join('\n')]].filter(x=>x[1])
     .forEach(([k,v])=>$('#facts').append(h('div',{},h('small',{className:'up',textContent:k}),h('strong',{textContent:v}))));
   const place=ev.mapQuery||[ev.venue,ev.address].filter(Boolean).join(', ');
   const link=safe(ev.mapUrl)||(place&&'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place));
   S('mapLink',link?'Open in Google Maps':'');if(link)$('#mapLink').href=link;
   if((place||ev.mapEmbed)&&ev.showMap!==false)$('#map').append(h('iframe',{title:'Venue map',loading:'lazy',referrerPolicy:'no-referrer-when-downgrade',src:ev.mapEmbed||`https://maps.google.com/maps?q=${encodeURIComponent(place)}&z=16&output=embed`}));
-  
 
   /* order */
   (ev.program||[]).forEach(p=>$('#tl').append(h('li',{className:'rv'},h('time',{textContent:p.time||''}),h('span',{textContent:p.title}))));
@@ -566,6 +627,28 @@ function render(cfg){
   if(!T0(ev).ok){$$('.clock').forEach(c=>c.remove());$('#calBtn').hidden=true}
 }
 
+/* ---- calendar grid with a heart on the wedding day ---- */
+function calGrid(cfg){
+  const c=$('#cal'),dl=$('#cDate');if(!c)return;
+  const ev=cfg.event,{s,ok}=T0(ev);
+  if(!ok){c.remove();dl.remove();return}
+  const tz=ev.timeZone||'Africa/Addis_Ababa';
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,day:'numeric',month:'numeric',year:'numeric'}).formatToParts(s).filter(x=>x.type!=='literal').map(x=>[x.type,+x.value]));
+  const month=new Intl.DateTimeFormat('en-US',{timeZone:tz,month:'long'}).format(s);
+  const first=new Date(Date.UTC(p.year,p.month-1,1)).getUTCDay(),days=new Date(Date.UTC(p.year,p.month,0)).getUTCDate();
+  const ord=n=>{const v=n%100;if(v>=11&&v<=13)return'th';return['th','st','nd','rd'][n%10]||'th'};
+  const heart='<svg viewBox="0 0 64 58" aria-hidden="true"><path d="M32 54C10 38 3 27 3 17 3 9 9 3 17 3c6 0 11 3 15 9C36 6 41 3 47 3c8 0 14 6 14 14 0 10-7 21-29 37z"/></svg>';
+  ['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(t=>c.append(h('span',{className:'dow up',textContent:t})));
+  for(let i=0;i<first;i++)c.append(h('span'));
+  for(let n=1;n<=days;n++){
+    const hit=n===p.day,sp=h('span',{className:hit?'hit':''});
+    if(hit){sp.innerHTML=heart;sp.append(h('b',{textContent:String(n)}))}else sp.textContent=String(n);
+    c.append(sp);
+  }
+  const label=`${month} ${p.day}${ord(p.day)}, ${p.year}`;
+  dl.textContent=label;c.setAttribute('aria-label','Calendar: '+label);
+}
+
 function vid(v){
   const u=v.src||v.url||'',yt=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);let m;
   if(yt)m=h('iframe',{src:`https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0`,title:v.caption||'Video',loading:'lazy',allowFullscreen:true});
@@ -584,7 +667,7 @@ function countdown(cfg){
   setInterval(tick,1000);tick();
 }
 
-/* ---- calendar ---- */
+/* ---- calendar (.ics download) ---- */
 function calendar(cfg){
   $('#calBtn').onclick=()=>{
     const ev=cfg.event,{s,e}=T0(ev),st=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),esc=x=>String(x||'').replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
@@ -755,7 +838,7 @@ function lightbox(){
   try{
     const cfg=JSON.parse($('#config').textContent);
     applyEventFile(cfg);
-    render(cfg);countdown(cfg);calendar(cfg);lightbox();observe();
+    render(cfg);calGrid(cfg);countdown(cfg);calendar(cfg);lightbox();observe();
     envelope(music(cfg));particles();rail();setupCard(cfg);
     $('#loader').hidden=true;
   }catch(err){
