@@ -291,18 +291,44 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 .hero .clock small{color:#F6E4B8}
 
 /* =====================================================================
-   MOBILE: the photo fills the whole first screen, the letter starts on
-   the next screen (same as on computers). Change the crop with
-   "focus" in the config (hero), e.g. "60% 40%".
+   HERO TYPOGRAPHY: large, refined, persuasive
+   ===================================================================== */
+.hero h1{font:600 clamp(1.05rem,5vw,1.55rem)/1.2 var(--serif);letter-spacing:.42em;padding-left:.42em}
+.hero h1::before,.hero h1::after{content:"◆";font-size:.5em;margin:0 1em;color:#F3DDA6;vertical-align:middle;letter-spacing:0}
+#hSub{display:block;font:italic 500 clamp(1.1rem,4.6vw,1.5rem)/1.3 var(--serif);letter-spacing:.06em;text-transform:none;color:#F6E4B8;margin-top:.3rem}
+.hero .names{font-size:clamp(3.2rem,16vw,4.8rem);line-height:1.05;margin-top:.1rem}
+.hero .tag{margin-top:auto;font:italic 500 clamp(1.1rem,4.6vw,1.5rem)/1.4 var(--serif);letter-spacing:.04em;color:#fff}
+.hero .num{margin-top:.35rem;font:600 clamp(1.3rem,5.6vw,1.9rem)/1.2 var(--serif);letter-spacing:.2em}
+.hero .det{margin-top:.2rem}
+#hDate{font:600 clamp(1.05rem,4.6vw,1.5rem)/1.45 var(--serif);letter-spacing:.14em}
+#hPlace{font:600 clamp(.95rem,4vw,1.25rem)/1.5 var(--serif);letter-spacing:.14em}
+#hAddr{font:400 .68rem/1.8 var(--sans);letter-spacing:.26em}
+/* photo is never zoomed: only a gentle fade-in */
+.stage img{scale:1}
+.hero.go .stage img{transition:opacity 1.4s}
+
+/* computers / tablets: text lifted up from the bottom edge */
+@media(min-width:701px){
+  .hero .names{font-size:clamp(3.6rem,6vw,5.2rem)}
+  .hin{padding-bottom:clamp(36px,9vh,100px)}
+}
+
+/* =====================================================================
+   MOBILE: the whole photo is shown (no crop, no zoom) on a soft blurred
+   backdrop of itself. Title and names sit above the photo, the message,
+   date, venue and countdown sit below it, all on one first screen.
    ===================================================================== */
 @media(max-width:700px){
-  .hero{--ph:calc(100vh - 48px - env(safe-area-inset-top,0px));--ph:calc(100svh - 48px - env(safe-area-inset-top,0px))}
-  .hero>.stage{width:100%}
-  .stage img{width:100%;height:var(--ph);aspect-ratio:auto;object-fit:cover;object-position:var(--focus,58% 40%)}
-  .hero>.hinfo{width:100%}
-  .hero .names{font-size:clamp(2.4rem,12vw,3.4rem)}
-  .hero .det{font-size:.64rem}
-  .hero .clock{max-width:360px}
+  .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.5rem,1.6svh,.9rem);
+    min-height:100vh;min-height:100svh;padding:calc(60px + env(safe-area-inset-top,0px)) 0 clamp(28px,6svh,56px)}
+  .hinfo,.hin{display:contents}
+  .hero h1{order:1}.hero #hSub{order:2}.hero .names{order:3}.hero>.stage{order:4}
+  .hero .tag{order:5}.hero .num{order:6}.hero .det{order:7}.hero .clock{order:8}.hero .cmsg{order:9}
+  .hero>.stage{width:100%;margin:0;flex:none}
+  .stage img{width:100%;height:auto;aspect-ratio:var(--ar,1.5);object-fit:contain;border-block:1px solid #f0d9a0aa;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+  .hero h1,.hero #hSub,.hero .names,.hero .tag,.hero .num,.hero .det{width:100%;padding-inline:18px;margin:0}
+  .hero h1{padding-left:calc(18px + .42em)}
+  .hero .clock{width:calc(100% - 36px);max-width:360px;margin:.3rem auto 0}
 }
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
@@ -357,6 +383,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
       <h1 class="st" style="--d:.5s" id="hHead"></h1>
       <p class="up sub" id="hSub"></p>
       <h2 class="names st" style="--d:.7s" id="hNames"></h2>
+      <p class="tag st" id="hTag" style="--d:.8s"></p>
       <p class="num st" id="hNum" style="--d:.9s"></p>
       <p class="up det st" style="--d:1.1s"><span id="hDate"></span><span class="g" id="hPlace"></span><span id="hAddr"></span></p>
       <div class="clock st" style="--d:1.4s" role="timer"></div>
@@ -492,7 +519,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
   "card": { "image": "assets/card/card.jpg" },
   "theme": { "background": "#2b0911", "surface": "#47121f", "text": "#fff5ef", "muted": "#e8cac6", "accent": "#e9bd72", "door": "#7a1126" },
   "cover": { "eyebrow": "Together with our families", "subtitle": "invite you to celebrate our wedding" },
-  "hero": { "eyebrow": "Save the Date", "heading": "IGBA NKWU", "subheading": "The Traditional Marriage of", "image": "assets/gallery/photo1.jpg", "focus": "58% 40%" },
+  "hero": { "eyebrow": "Save the Date", "heading": "IGBA NKWU", "subheading": "The Traditional Marriage of", "image": "assets/gallery/photo1.jpg", "tagline": "Join us as two hearts become one" },
   "parents": { "bride": "", "groom": "" },
   "music": { "src": "assets/audio/music.mp3" },
   "welcome": {
@@ -604,7 +631,7 @@ function render(cfg){
   setNames('gNames',cfg.names);S('gEyebrow',T(cfg.cover?.eyebrow));
 
   /* hero */
-  S('hHead',hero.heading||ev.title);S('hSub',hero.subheading);setNames('hNames',cfg.names);
+  S('hHead',hero.heading||ev.title);S('hSub',hero.subheading);S('hTag',hero.tagline);setNames('hNames',cfg.names);
   S('hDate',[ev.dateText||(f.day&&f.dm?f.day+', '+f.dm:f.date),ev.altDate].filter(Boolean).join(' · '));S('hNum',f.num);
   S('hPlace',[f.time,ev.venue].filter(Boolean).join(' · '));S('hAddr',ev.address);
   const hp=safe(hero.image||cfg.gallery?.[0]?.src);
