@@ -274,6 +274,37 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 .day .btn:hover{background:var(--ivory);color:var(--wine)}
 .day .cardbox .lab{color:var(--gold)}
 
+/* =====================================================================
+   HERO TEXT: soft ivory + champagne so it reads on any photo
+   ===================================================================== */
+.hin{background:linear-gradient(rgba(30,4,14,.5),rgba(30,4,14,0) 26%,rgba(30,4,14,0) 46%,rgba(30,4,14,.7));
+  text-shadow:0 1px 2px rgba(0,0,0,.85),0 2px 16px rgba(0,0,0,.75)}
+.hero .names,.hero .num,.hero .det{text-shadow:inherit}
+.hero h1{color:#fff}
+.hero .names{color:#fff}
+.hero .names .amp{color:#F3DDA6}
+.hero .num{color:#F6E4B8}
+.hero .det{color:#fff}
+.hero .det .g{color:#F6E4B8}
+.hero .clock div{background:rgba(30,4,14,.34);border-color:#f0d9a0cc;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.hero .clock b{color:#fff}
+.hero .clock small{color:#F6E4B8}
+
+/* =====================================================================
+   MOBILE: the photo fills the whole first screen, the letter starts on
+   the next screen (same as on computers). Change the crop with
+   "focus" in the config (hero), e.g. "60% 40%".
+   ===================================================================== */
+@media(max-width:700px){
+  .hero{--ph:calc(100vh - 48px - env(safe-area-inset-top,0px));--ph:calc(100svh - 48px - env(safe-area-inset-top,0px))}
+  .hero>.stage{width:100%}
+  .stage img{width:100%;height:var(--ph);aspect-ratio:auto;object-fit:cover;object-position:var(--focus,58% 40%)}
+  .hero>.hinfo{width:100%}
+  .hero .names{font-size:clamp(2.4rem,12vw,3.4rem)}
+  .hero .det{font-size:.64rem}
+  .hero .clock{max-width:360px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
 </style>
 </head>
@@ -461,7 +492,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
   "card": { "image": "assets/card/card.jpg" },
   "theme": { "background": "#2b0911", "surface": "#47121f", "text": "#fff5ef", "muted": "#e8cac6", "accent": "#e9bd72", "door": "#7a1126" },
   "cover": { "eyebrow": "Together with our families", "subtitle": "invite you to celebrate our wedding" },
-  "hero": { "eyebrow": "Save the Date", "heading": "IGBA NKWU", "subheading": "The Traditional Marriage of", "image": "assets/gallery/photo1.jpg" },
+  "hero": { "eyebrow": "Save the Date", "heading": "IGBA NKWU", "subheading": "The Traditional Marriage of", "image": "assets/gallery/photo1.jpg", "focus": "58% 40%" },
   "parents": { "bride": "", "groom": "" },
   "music": { "src": "assets/audio/music.mp3" },
   "welcome": {
@@ -580,7 +611,8 @@ function render(cfg){
   if(hp){const hi2=$('#hImg');hi2.alt=cfg.names;hi2.onerror=()=>$('#hStage').remove();
     hi2.onload=()=>$('#home').style.setProperty('--ar',(hi2.naturalWidth/hi2.naturalHeight).toFixed(4));
     $('.inner').style.backgroundImage=`url("${hp}")`;hi2.src=hp;$('#hbg').style.backgroundImage=`url("${hp}")`;
-    $('#day').style.setProperty('--bg',`url("${hp}")`)}else $('#hStage').remove();
+    $('#day').style.setProperty('--bg',`url("${hp}")`);
+    if(hero.focus)$('#home').style.setProperty('--focus',hero.focus)}else $('#hStage').remove();
 
   /* letter */
   S('lLab',T(cfg.cover?.eyebrow));S('lTitle',T(hi.title));S('lText',T(hi.text));
