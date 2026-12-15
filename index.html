@@ -314,21 +314,20 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 }
 
 /* =====================================================================
-   MOBILE: the whole photo is shown (no crop, no zoom) on a soft blurred
-   backdrop of itself. Title and names sit above the photo, the message,
-   date, venue and countdown sit below it, all on one first screen.
+   MOBILE + TABLET: the same poster as on the computer. The words sit
+   directly on the photo: title and names in the space above the heads,
+   the details below the faces, so the bride and groom stay clear.
+   The photo is only trimmed at the sides, never stretched. If the faces
+   are not centred, change "focus" in the hero config (first number =
+   left/right, second = up/down).
    ===================================================================== */
-@media(max-width:700px){
-  .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.5rem,1.6svh,.9rem);
-    min-height:100vh;min-height:100svh;padding:calc(60px + env(safe-area-inset-top,0px)) 0 clamp(28px,6svh,56px)}
-  .hinfo,.hin{display:contents}
-  .hero h1{order:1}.hero #hSub{order:2}.hero .names{order:3}.hero>.stage{order:4}
-  .hero .tag{order:5}.hero .num{order:6}.hero .det{order:7}.hero .clock{order:8}.hero .cmsg{order:9}
-  .hero>.stage{width:100%;margin:0;flex:none}
-  .stage img{width:100%;height:auto;aspect-ratio:var(--ar,1.5);object-fit:contain;border-block:1px solid #f0d9a0aa;box-shadow:0 18px 44px rgba(0,0,0,.55)}
-  .hero h1,.hero #hSub,.hero .names,.hero .tag,.hero .num,.hero .det{width:100%;padding-inline:18px;margin:0}
-  .hero h1{padding-left:calc(18px + .42em)}
-  .hero .clock{width:calc(100% - 36px);max-width:360px;margin:.3rem auto 0}
+@media(max-width:1000px){
+  .hero{--ph:calc(100vh - 48px - env(safe-area-inset-top,0px));--ph:calc(100svh - 48px - env(safe-area-inset-top,0px))}
+  .hero>.stage{width:100%}
+  .stage img{width:100%;height:min(var(--ph),170vw);aspect-ratio:auto;object-fit:cover;object-position:var(--focus,47% 50%);border:0;box-shadow:none}
+  .hero>.hinfo{width:100%}
+  .hin{padding-bottom:clamp(12px,3vw,22px)}
+  .hero .names{font-size:clamp(2.8rem,13vw,4.6rem)}
 }
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
@@ -519,7 +518,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
   "card": { "image": "assets/card/card.jpg" },
   "theme": { "background": "#2b0911", "surface": "#47121f", "text": "#fff5ef", "muted": "#e8cac6", "accent": "#e9bd72", "door": "#7a1126" },
   "cover": { "eyebrow": "Together with our families", "subtitle": "invite you to celebrate our wedding" },
-  "hero": { "eyebrow": "Save the Date", "heading": "IGBA NKWU", "subheading": "The Traditional Marriage of", "image": "assets/gallery/photo1.jpg", "tagline": "Join us as two hearts become one" },
+  "hero": { "eyebrow": "Save the Date", "heading": "IGBA NKWU", "subheading": "The Traditional Marriage of", "image": "assets/gallery/photo1.jpg", "tagline": "Join us as two hearts become one", "focus": "47% 50%" },
   "parents": { "bride": "", "groom": "" },
   "music": { "src": "assets/audio/music.mp3" },
   "welcome": {
