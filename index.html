@@ -330,6 +330,22 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
   .hero .names{font-size:clamp(2.8rem,13vw,4.6rem)}
 }
 
+/* =====================================================================
+   GUESTBOOK: "Leave a Message" window (same look as the invitation)
+   ===================================================================== */
+#gbm{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:#1a0008e6;overflow-y:auto}
+.gbc{position:relative;width:min(100%,520px);max-height:calc(100svh - 32px);overflow-y:auto;background:var(--ivory);border:1px solid var(--gold);box-shadow:0 30px 80px #000a,inset 0 0 0 5px #d6b47726;padding:2.4rem 1.6rem 1.8rem;text-align:center;color:var(--wine)}
+.gbx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:var(--wine);color:var(--gold);font-size:1.6rem;line-height:1;cursor:pointer}
+#gbForm{text-align:left;margin-top:1rem}
+#gbForm label{display:block;margin:1rem 0 .4rem;color:var(--ruby)}
+#gbForm input,#gbForm textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--gold);border-radius:0;background:#fff;color:var(--wine);font:500 1.15rem/1.5 var(--serif);resize:vertical}
+#gbForm textarea{min-height:130px}
+.gbs{min-height:1.6em;margin:.8rem 0 .4rem;font:italic 500 1.05rem/1.5 var(--serif);color:var(--crimson);text-align:center}
+.gbs.ok{color:#176b32}
+#gbSend{width:100%}
+#gbSend:disabled{opacity:.6;cursor:wait}
+#gbDone .lead{margin:.6rem 0 1.4rem}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
 </style>
 </head>
@@ -450,6 +466,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
       <p class="cmsg" hidden></p>
       <div class="acts">
         <a class="btn solid" id="mapLink" target="_blank" rel="noopener"></a>
+        <button class="btn solid" id="gbBtn" type="button" hidden>Leave a Message</button>
         <button class="btn" id="calBtn" type="button">Add to calendar</button>
         <a class="btn" id="cardLink" href="assets/card/card.jpg" download hidden>Download card</a>
       </div>
@@ -504,6 +521,27 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
   <button class="p" type="button" aria-label="Previous photo">‹</button>
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="n" type="button" aria-label="Next photo">›</button>
+</div>
+<div id="gbm" role="dialog" aria-modal="true" aria-labelledby="gbT" hidden>
+  <div class="gbc">
+    <button class="gbx" type="button" aria-label="Close">×</button>
+    <p class="up lab">Guestbook</p>
+    <h2 id="gbT">Leave a Message</h2>
+    <div class="sep" aria-hidden="true">◆</div>
+    <form id="gbForm" novalidate>
+      <label class="up" for="gbName">Your name</label>
+      <input id="gbName" maxlength="100" autocomplete="name" required>
+      <label class="up" for="gbMsg">Your wishes</label>
+      <textarea id="gbMsg" maxlength="3000" rows="5" required></textarea>
+      <p class="gbs" id="gbStatus" role="status" aria-live="polite"></p>
+      <button class="btn solid" id="gbSend" type="submit">Send Message</button>
+    </form>
+    <div id="gbDone" hidden>
+      <p class="script">Thank you</p>
+      <p class="lead">Your message has been sent with love. It means so much to us.</p>
+      <button class="btn" id="gbClose" type="button">Close</button>
+    </div>
+  </div>
 </div>
 <noscript><p style="padding:2rem;text-align:center">Please enable JavaScript to open this invitation.</p></noscript>
 
@@ -560,7 +598,11 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
       { "time": "6:00 PM", "title": "Music and celebration" }
     ]
   },
-  "thanks": "We cannot wait to celebrate with you."
+  "thanks": "We cannot wait to celebrate with you.",
+  "guestbook": {
+    "endpoint": "https://enkuvite-guestbook-bot.enkuvitedigitalinvitation.workers.dev/guest-message",
+    "invitationId": "C33001"
+  }
 }
 </script>
 
@@ -892,11 +934,50 @@ function lightbox(){
   box.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)show(i+(d<0?1:-1))},{passive:true});
 }
 
+/* ---- guestbook: "Leave a Message" sends to the EnkuVite Worker ---- */
+function guestbook(cfg){
+  try{
+    const g=cfg.guestbook||{},ep=safe(g.endpoint),id=String(g.invitationId||'').trim();
+    const btn=$('#gbBtn'),box=$('#gbm');
+    if(!btn||!box||!ep||!/^C[0-9]{1,20}$/.test(id))return;
+    const form=$('#gbForm'),nm=$('#gbName'),ms=$('#gbMsg'),st=$('#gbStatus'),go=$('#gbSend'),done=$('#gbDone');
+    let opener=null,busy=false;
+    const say=(t,ok)=>{st.textContent=t||'';st.className='gbs'+(ok?' ok':'')};
+    const open=()=>{
+      opener=document.activeElement;box.hidden=false;document.body.classList.add('locked');
+      form.hidden=false;done.hidden=true;say('');
+      if(!nm.value){const to=new URLSearchParams(location.search).get('to');if(to)nm.value=to.slice(0,100)}
+      (nm.value?ms:nm).focus();
+    };
+    const close=()=>{if(busy)return;box.hidden=true;document.body.classList.remove('locked');if(opener&&opener.focus)opener.focus()};
+    btn.hidden=false;btn.onclick=open;
+    $('.gbx',box).onclick=close;$('#gbClose').onclick=close;
+    box.addEventListener('click',e=>{if(e.target===box)close()});
+    document.addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')close()});
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();if(busy)return;
+      const name=nm.value.trim(),message=ms.value.trim();
+      if(!name||!message){say('Please write your name and your message.');return}
+      busy=true;go.disabled=true;say('Sending…');
+      const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+      try{
+        const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({invitation_id:id,guest_name:name,message}),signal:ctl.signal});
+        let d={};try{d=await r.json()}catch{}
+        if(r.ok&&d.success){ms.value='';say('');form.hidden=true;done.hidden=false;$('#gbClose').focus()}
+        else say(r.status===429?'Too many messages. Please try again in a minute.':
+          (d.error&&r.status<500?d.error:'Something went wrong. Please try again.'));
+      }catch{say('Could not send. Please check your connection and try again.')}
+      finally{clearTimeout(timer);busy=false;go.disabled=false}
+    });
+  }catch(err){console.error('ENKUVITE guestbook:',err)}
+}
+
 (function init(){
   try{
     const cfg=JSON.parse($('#config').textContent);
     applyEventFile(cfg);
-    render(cfg);calGrid(cfg);countdown(cfg);calendar(cfg);lightbox();observe();
+    render(cfg);calGrid(cfg);countdown(cfg);calendar(cfg);lightbox();observe();guestbook(cfg);
     envelope(music(cfg));particles();rail();setupCard(cfg);
     $('#loader').hidden=true;
   }catch(err){
