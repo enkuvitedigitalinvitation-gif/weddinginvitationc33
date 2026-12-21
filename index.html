@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+// ==================================================
+// NEW CLIENT: CHANGE ONLY THIS INVITATION ID
+// ==================================================
+const INVITATION_ID = "C33003";
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Selam &amp; Dawit · Wedding Celebration</title>
@@ -368,6 +374,26 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 @media(max-width:480px){.rsvc{padding:2.2rem 1rem 1.3rem}.rsvp-options{gap:.55rem .9rem}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
+
+/* Inline response sections — no popups */
+#gbm,#rsvpm{position:relative;inset:auto;z-index:auto;display:block;padding:clamp(3.5rem,10vw,6rem) 22px;background:var(--blush);overflow:hidden}
+#rsvpm{background:var(--ivory)}
+#gbm .gbc,#rsvpm .rsvc{width:min(100%,600px);max-height:none;overflow:visible;margin:auto;padding:clamp(1.4rem,5vw,2.6rem);box-shadow:0 16px 48px #650d2b18,inset 0 0 0 5px #d6b47726}
+#gbm h2,#gbm .lab{text-align:center}
+#gbm .gbc{background:var(--ivory)}
+#gbm .gbs,#rsvpStatus{min-height:1.6em}
+#rsvpm .rsvp-options label{padding:.5rem .8rem;border:1px solid #d6b47788;background:#fff}
+#rsvpm .rsvp-options label:has(input:checked){border-color:var(--crimson);background:var(--blush)}
+#rsvpm .rsvc .lab{margin-bottom:.4rem}
+#rsvpm .rsvc::before,#gbm .gbc::before{content:"◆";position:absolute;top:-.65em;left:50%;transform:translateX(-50%);color:var(--gold);background:var(--ivory);padding:0 .5em}
+#day .clock{grid-template-columns:repeat(3,1fr);max-width:380px;margin:1.8rem auto}
+#day .map{margin-top:2.2rem}
+#day .map iframe{display:block}
+#day .cardbox canvas{margin:1rem auto}
+#day .acts{margin:1.2rem 0}
+#nav a{font-size:clamp(.43rem,1.8vw,.66rem)}
+
+#nav{overflow-x:auto;justify-content:flex-start;gap:10px;scrollbar-width:none} #nav a{flex:none} #nav a.mono{position:sticky;left:0;background:var(--wine)}
 </style>
 </head>
 <body class="locked">
@@ -408,7 +434,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 
 <nav id="nav" aria-label="Sections">
   <a class="mono" href="#home" id="navMono" aria-label="Top"></a>
-  <a href="#letter">Letter</a><a href="#story">Story</a><a href="#album">Album</a><a href="#day">The Day</a><a href="#order">Order</a><a href="#colours">Colours</a>
+  <a href="#letter">Letter</a><a href="#story">Story</a><a href="#album">Album</a><a href="#day">The Day</a><a href="#order">Order</a><a href="#colours">Colours</a><a href="#rsvpm">RSVP</a><a href="#gbm">Guestbook</a>
 </nav>
 
 <main id="main">
@@ -482,24 +508,80 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
       <div class="cal" id="cal" role="img" aria-label="Calendar of the wedding month"></div>
       <p class="cdate" id="cDate"></p>
       <div class="gline" aria-hidden="true"></div>
-      <div class="facts" id="facts"></div>
-      <div class="clock" role="timer" style="margin-top:1.6rem"></div>
+      <div class="clock" role="timer" aria-label="Countdown to the wedding"></div>
       <p class="cmsg" hidden></p>
-      <div class="acts">
-        <a class="btn solid" id="mapLink" target="_blank" rel="noopener"></a>
-        <button class="btn" id="rsvpBtn" type="button">RSVP</button>
-        <button class="btn solid" id="gbBtn" type="button" hidden>Guestbook</button>
-        <button class="btn" id="calBtn" type="button">Add to calendar</button>
-        <a class="btn" id="cardLink" href="assets/card/card.jpg" download hidden>Download card</a>
-      </div>
+      <div class="acts"><button class="btn" id="calBtn" type="button">Add to calendar</button></div>
       <div class="map" id="map"></div>
+      <div class="acts"><a class="btn solid" id="mapLink" target="_blank" rel="noopener">Open in Google Maps</a></div>
       <div class="cardbox" id="cardBox" hidden>
         <p class="up lab" style="margin-top:2.6rem">Invitation card</p>
         <canvas id="cardCanvas" width="1500" height="2100" role="img"></canvas>
-        <div class="acts"><button class="btn solid" id="jpgBtn" type="button">Download JPG</button><button class="btn" id="pdfBtn" type="button">Download PDF</button></div>
+        <div class="acts"><a class="btn solid" id="cardLink" href="assets/card/card.jpg" download hidden>Download card</a><button class="btn" id="pdfBtn" type="button">Download PDF</button></div>
       </div>
     </div>
   </section>
+
+<section id="rsvpm" class="sec" aria-labelledby="rsvpTitle">
+  <div class="rsvc">
+    
+    <p class="up lab">Kindly Respond</p>
+    <h2 id="rsvpTitle">Join Us</h2>
+    <div class="sep" aria-hidden="true">◆</div>
+
+    <form id="rsvpForm">
+      <label class="field-label" for="rsvpName">Name <span class="required">*</span></label>
+      <input id="rsvpName" type="text" maxlength="100" autocomplete="name" placeholder="Full Name" required>
+
+      <label class="field-label">Will you attend the wedding? <span class="required">*</span></label>
+      <div class="rsvp-options">
+        <label><input type="radio" name="attendance" value="Yes" required> Yes</label>
+        <label><input type="radio" name="attendance" value="No" required> No</label>
+      </div>
+
+      <label class="field-label">How are you related to the bride or groom?</label>
+      <div class="rsvp-options">
+        <label><input type="radio" name="relation" value="Groom's Side"> Groom's Side</label>
+        <label><input type="radio" name="relation" value="Bride's Side"> Bride's Side</label>
+        <label><input type="radio" name="relation" value="Both"> Both</label>
+      </div>
+
+      <label class="field-label" for="rsvpMessage">Message for the couple</label>
+      <textarea id="rsvpMessage" maxlength="1500" rows="4" placeholder="Share a message for the couple (optional)"></textarea>
+
+      <p id="rsvpStatus" role="status" aria-live="polite"></p>
+      <button class="btn solid" id="rsvpSend" type="submit">Send RSVP</button>
+    </form>
+
+    <div id="rsvpDone" hidden>
+      <p class="script">Thank you</p>
+      <p class="lead">Your response has been received. We look forward to celebrating with you.</p>
+      
+    </div>
+  </div>
+</section>
+
+
+<section id="gbm" class="sec blush" aria-labelledby="gbT">
+  <div class="gbc">
+    
+    <p class="up lab">Guestbook</p>
+    <h2 id="gbT">Leave a Message</h2>
+    <div class="sep" aria-hidden="true">◆</div>
+    <form id="gbForm" novalidate>
+      <label class="up" for="gbName">Your name</label>
+      <input id="gbName" maxlength="100" autocomplete="name" required>
+      <label class="up" for="gbMsg">Your wishes</label>
+      <textarea id="gbMsg" maxlength="3000" rows="5" required></textarea>
+      <p class="gbs" id="gbStatus" role="status" aria-live="polite"></p>
+      <button class="btn solid" id="gbSend" type="submit">Send Message</button>
+    </form>
+    <div id="gbDone" hidden>
+      <p class="script">Thank you</p>
+      <p class="lead">Your message has been sent with love. It means so much to us.</p>
+      
+    </div>
+  </div>
+</section>
 
   <section id="order" class="sec blush">
     <div class="w">
@@ -544,67 +626,6 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="n" type="button" aria-label="Next photo">›</button>
 </div>
-<div id="gbm" role="dialog" aria-modal="true" aria-labelledby="gbT" hidden>
-  <div class="gbc">
-    <button class="gbx" type="button" aria-label="Close">×</button>
-    <p class="up lab">Guestbook</p>
-    <h2 id="gbT">Leave a Message</h2>
-    <div class="sep" aria-hidden="true">◆</div>
-    <form id="gbForm" novalidate>
-      <label class="up" for="gbName">Your name</label>
-      <input id="gbName" maxlength="100" autocomplete="name" required>
-      <label class="up" for="gbMsg">Your wishes</label>
-      <textarea id="gbMsg" maxlength="3000" rows="5" required></textarea>
-      <p class="gbs" id="gbStatus" role="status" aria-live="polite"></p>
-      <button class="btn solid" id="gbSend" type="submit">Send Message</button>
-    </form>
-    <div id="gbDone" hidden>
-      <p class="script">Thank you</p>
-      <p class="lead">Your message has been sent with love. It means so much to us.</p>
-      <button class="btn" id="gbClose" type="button">Close</button>
-    </div>
-  </div>
-</div>
-
-<div id="rsvpm" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
-  <div class="rsvc">
-    <button class="gbx" id="rsvpX" type="button" aria-label="Close RSVP form">×</button>
-    <p class="up lab">Kindly Respond</p>
-    <h2 id="rsvpTitle">Join Us</h2>
-    <div class="sep" aria-hidden="true">◆</div>
-
-    <form id="rsvpForm">
-      <label class="field-label" for="rsvpName">Name <span class="required">*</span></label>
-      <input id="rsvpName" type="text" maxlength="100" autocomplete="name" placeholder="Full Name" required>
-
-      <label class="field-label">Will you attend the wedding? <span class="required">*</span></label>
-      <div class="rsvp-options">
-        <label><input type="radio" name="attendance" value="Yes" required> Yes</label>
-        <label><input type="radio" name="attendance" value="No" required> No</label>
-      </div>
-
-      <label class="field-label">How are you related to the bride or groom?</label>
-      <div class="rsvp-options">
-        <label><input type="radio" name="relation" value="Groom's Side"> Groom's Side</label>
-        <label><input type="radio" name="relation" value="Bride's Side"> Bride's Side</label>
-        <label><input type="radio" name="relation" value="Both"> Both</label>
-      </div>
-
-      <label class="field-label" for="rsvpMessage">Message for the couple</label>
-      <textarea id="rsvpMessage" maxlength="1500" rows="4" placeholder="Share a message for the couple (optional)"></textarea>
-
-      <p id="rsvpStatus" role="status" aria-live="polite"></p>
-      <button class="btn solid" id="rsvpSend" type="submit">Send RSVP</button>
-    </form>
-
-    <div id="rsvpDone" hidden>
-      <p class="script">Thank you</p>
-      <p class="lead">Your response has been received. We look forward to celebrating with you.</p>
-      <button class="btn" id="rsvpClose" type="button">Close</button>
-    </div>
-  </div>
-</div>
-
 <noscript><p style="padding:2rem;text-align:center">Please enable JavaScript to open this invitation.</p></noscript>
 
 <!-- ==========  EDIT CUSTOMER DETAILS HERE  ========== -->
@@ -663,7 +684,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
   "thanks": "We cannot wait to celebrate with you.",
   "guestbook": {
     "endpoint": "https://enkuvite-guestbook-bot.enkuvitedigitalinvitation.workers.dev/guest-message",
-    "invitationId": "C33001"
+    "invitationId": ""
   }
 }
 </script>
@@ -762,9 +783,6 @@ function render(cfg){
   (cfg.messages||[]).forEach(m=>$('#quotes').append(h('blockquote',{className:'quote rv'},T(m.text),m.by&&h('cite',{textContent:'— '+m.by}))));
   (cfg.videos||[]).forEach(v=>$('#videos').append(vid(v)));
 
-  /* the day (date is shown in the calendar above, so only time + venue here) */
-  [['Time',f.time],['Venue',[ev.venue,ev.address].filter(Boolean).join('\n')]].filter(x=>x[1])
-    .forEach(([k,v])=>$('#facts').append(h('div',{},h('small',{className:'up',textContent:k}),h('strong',{textContent:v}))));
   const place=ev.mapQuery||[ev.venue,ev.address].filter(Boolean).join(', ');
   const link=safe(ev.mapUrl)||(place&&'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place));
   S('mapLink',link?'Open in Google Maps':'');if(link)$('#mapLink').href=link;
@@ -822,7 +840,7 @@ function vid(v){
 /* ---- countdown ---- */
 function countdown(cfg){
   const {s,e,ok}=T0(cfg.event);if(!ok)return;
-  const sets=$$('.clock').map(c=>{const cells=['Days','Hours','Minutes','Seconds'].map(k=>{const b=h('b',{textContent:'00'});c.append(h('div',{},b,h('small',{textContent:k})));return b});return{c,cells,m:c.nextElementSibling}});
+  const sets=$$('.clock').map(c=>{const cells=(c.closest('#day')?['Days','Hours','Minutes']:['Days','Hours','Minutes','Seconds']).map(k=>{const b=h('b',{textContent:'00'});c.append(h('div',{},b,h('small',{textContent:k})));return b});return{c,cells,m:c.nextElementSibling}});
   const tick=()=>{const now=Date.now(),t=Math.max(0,Math.floor((s-now)/1000));
     sets.forEach(({c,cells,m})=>{[t/86400,t/3600%24,t/60%60,t%60].forEach((v,i)=>{const n=String(Math.floor(v)).padStart(2,'0'),c=cells[i];if(c.textContent!==n){c.textContent=n;c.classList.remove('tk');void c.offsetWidth;c.classList.add('tk')}});
       if(now>=s){c.hidden=true;if(m?.classList.contains('cmsg')){m.hidden=false;m.textContent=now<e?'Today is the day!':'Thank you for celebrating with us.'}}})};
@@ -937,7 +955,6 @@ async function setupCard(cfg){
     cv.setAttribute('aria-label',`Invitation card: ${cfg.names}`);
     const jpg=async()=>custom?Card.link(src,file+'.jpg'):Card.save(await Card.toBlob(cv,'image/jpeg',.95),file+'.jpg');
     const run=fn=>e=>{e?.preventDefault?.();fn().catch(err=>console.error('ENKUVITE card:',err))};
-    $('#jpgBtn').onclick=run(jpg);
     $('#pdfBtn').onclick=run(async()=>Card.save(await Card.pdf(cv),file+'.pdf'));
     const cl=$('#cardLink');cl.onclick=run(jpg);cl.hidden=false;
     $('#cardBox').hidden=false;
@@ -996,145 +1013,53 @@ function lightbox(){
   box.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)show(i+(d<0?1:-1))},{passive:true});
 }
 
-/* ---- RSVP: sends the response through the existing EnkuVite Worker ---- */
-function rsvp(cfg){
-  try{
-    const g=cfg.guestbook||{},ep=safe(g.endpoint),id=String(g.invitationId||'').trim();
-    const btn=$('#rsvpBtn'),box=$('#rsvpm'),form=$('#rsvpForm');
-    if(!btn||!box||!form||!ep||!/^C[0-9]{1,20}$/.test(id))return;
-
-    const nameField=$('#rsvpName'),messageField=$('#rsvpMessage');
-    const status=$('#rsvpStatus'),send=$('#rsvpSend'),done=$('#rsvpDone');
-    let opener=null,busy=false;
-
-    const say=t=>{status.textContent=t||''};
-    const close=()=>{
-      if(busy)return;
-      box.hidden=true;
-      document.body.classList.remove('locked');
-      opener?.focus?.();
-    };
-    const open=()=>{
-      opener=document.activeElement;
-      box.hidden=false;
-      document.body.classList.add('locked');
-      form.hidden=false;
-      done.hidden=true;
-      say('');
-      nameField.focus();
-    };
-
-    btn.addEventListener('click',open);
-    $('#rsvpX').addEventListener('click',close);
-    $('#rsvpClose').addEventListener('click',close);
-    box.addEventListener('click',e=>{if(e.target===box)close()});
-    document.addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')close()});
-
-    form.addEventListener('submit',async e=>{
-      e.preventDefault();
-      if(busy)return;
-
-      if(!form.reportValidity())return;
-
-      const name=nameField.value.trim();
-      const attendance=form.querySelector('input[name="attendance"]:checked')?.value||'';
-      const relation=form.querySelector('input[name="relation"]:checked')?.value||'Not specified';
-      const personalMessage=messageField.value.trim();
-
-      if(!name||!attendance){
-        say('Please enter your name and select your attendance.');
-        return;
-      }
-
-      const responseText=[
-        'RSVP RESPONSE',
-        'Attendance: '+attendance,
-        'Relation: '+relation,
-        personalMessage?'Message: '+personalMessage:''
-      ].filter(Boolean).join('\n');
-
-      busy=true;
-      send.disabled=true;
-      say('Sending your response…');
-
-      const ctl=new AbortController();
-      const timer=setTimeout(()=>ctl.abort(),15000);
-
-      try{
-        const r=await fetch(ep,{
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({invitation_id:id,guest_name:name,message:responseText}),
-          signal:ctl.signal
-        });
-        let d={};
-        try{d=await r.json()}catch{}
-
-        if(r.ok&&d.success){
-          form.reset();
-          say('');
-          form.hidden=true;
-          done.hidden=false;
-          $('#rsvpClose').focus();
-        }else{
-          say(r.status===429?'Too many submissions. Please try again in a minute.':
-            (d.error&&r.status<500?d.error:'We could not submit your RSVP. Please try again.'));
-        }
-      }catch{
-        say('Could not send your RSVP. Please check your connection and try again.');
-      }finally{
-        clearTimeout(timer);
-        busy=false;
-        send.disabled=false;
-      }
-    });
-  }catch(err){console.error('ENKUVITE RSVP:',err)}
-}
-
-/* ---- guestbook: "Leave a Message" sends to the EnkuVite Worker ---- */
-function guestbook(cfg){
-  try{
-    const g=cfg.guestbook||{},ep=safe(g.endpoint),id=String(g.invitationId||'').trim();
-    const btn=$('#gbBtn'),box=$('#gbm');
-    if(!btn||!box||!ep||!/^C[0-9]{1,20}$/.test(id))return;
-    const form=$('#gbForm'),nm=$('#gbName'),ms=$('#gbMsg'),st=$('#gbStatus'),go=$('#gbSend'),done=$('#gbDone');
-    let opener=null,busy=false;
-    const say=(t,ok)=>{st.textContent=t||'';st.className='gbs'+(ok?' ok':'')};
-    const open=()=>{
-      opener=document.activeElement;box.hidden=false;document.body.classList.add('locked');
-      form.hidden=false;done.hidden=true;say('');
-      if(!nm.value){const to=new URLSearchParams(location.search).get('to');if(to)nm.value=to.slice(0,100)}
-      (nm.value?ms:nm).focus();
-    };
-    const close=()=>{if(busy)return;box.hidden=true;document.body.classList.remove('locked');if(opener&&opener.focus)opener.focus()};
-    btn.hidden=false;btn.onclick=open;
-    $('.gbx',box).onclick=close;$('#gbClose').onclick=close;
-    box.addEventListener('click',e=>{if(e.target===box)close()});
-    document.addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')close()});
+/* ---- Inline RSVP and guestbook forms ---- */
+function setupForms(cfg){
+  const g=cfg.guestbook||{}, ep=safe(g.endpoint), id=String(g.invitationId||'').trim();
+  const valid=ep&&/^C[0-9]{1,20}$/.test(id);
+  const guest=new URLSearchParams(location.search).get('to');
+  if(guest){$('#rsvpName').value=guest.slice(0,100);$('#gbName').value=guest.slice(0,100)}
+  function bind(form,send,status,done,make,reset){
+    let busy=false;
     form.addEventListener('submit',async e=>{
       e.preventDefault();if(busy)return;
-      const name=nm.value.trim(),message=ms.value.trim();
-      if(!name||!message){say('Please write your name and your message.');return}
-      busy=true;go.disabled=true;say('Sending…');
+      if(!valid){status.textContent='Invitation setup is incomplete.';return}
+      if(!form.reportValidity())return;
+      const data=make();if(!data){status.textContent='Please complete the required fields.';return}
+      busy=true;send.disabled=true;status.textContent='Sending…';
       const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
       try{
         const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({invitation_id:id,guest_name:name,message}),signal:ctl.signal});
+          body:JSON.stringify({invitation_id:id,...data}),signal:ctl.signal});
         let d={};try{d=await r.json()}catch{}
-        if(r.ok&&d.success){ms.value='';say('');form.hidden=true;done.hidden=false;$('#gbClose').focus()}
-        else say(r.status===429?'Too many messages. Please try again in a minute.':
-          (d.error&&r.status<500?d.error:'Something went wrong. Please try again.'));
-      }catch{say('Could not send. Please check your connection and try again.')}
-      finally{clearTimeout(timer);busy=false;go.disabled=false}
+        if(r.ok&&d.success){
+          reset();status.textContent='';form.hidden=true;done.hidden=false;
+          done.setAttribute('tabindex','-1');done.focus({preventScroll:true});
+        }else status.textContent=r.status===429?'Too many submissions. Please try again in a minute.':
+          (d.error&&r.status<500?d.error:'Could not send. Please try again.');
+      }catch{status.textContent='Could not send. Please check your connection and try again.'}
+      finally{clearTimeout(timer);busy=false;send.disabled=false}
     });
-  }catch(err){console.error('ENKUVITE guestbook:',err)}
+  }
+  const rf=$('#rsvpForm'), gf=$('#gbForm');
+  bind(rf,$('#rsvpSend'),$('#rsvpStatus'),$('#rsvpDone'),()=>{
+    const name=$('#rsvpName').value.trim(),a=$('input[name="attendance"]:checked',rf)?.value;
+    const rel=$('input[name="relation"]:checked',rf)?.value||'Not specified';
+    const msg=$('#rsvpMessage').value.trim();if(!name||!a)return null;
+    return {guest_name:name,message:['RSVP RESPONSE','Attendance: '+a,'Relation: '+rel,msg?'Message: '+msg:''].filter(Boolean).join('\\n')};
+  },()=>rf.reset());
+  bind(gf,$('#gbSend'),$('#gbStatus'),$('#gbDone'),()=>{
+    const name=$('#gbName').value.trim(),message=$('#gbMsg').value.trim();
+    return name&&message?{guest_name:name,message}:null;
+  },()=>gf.reset());
 }
 
 (function init(){
   try{
     const cfg=JSON.parse($('#config').textContent);
+    cfg.guestbook = cfg.guestbook || {}; cfg.guestbook.invitationId = INVITATION_ID;
     applyEventFile(cfg);
-    render(cfg);calGrid(cfg);countdown(cfg);calendar(cfg);lightbox();observe();rsvp(cfg);guestbook(cfg);
+    render(cfg);calGrid(cfg);countdown(cfg);calendar(cfg);lightbox();observe();setupForms(cfg);
     envelope(music(cfg));particles();rail();setupCard(cfg);
     $('#loader').hidden=true;
   }catch(err){
