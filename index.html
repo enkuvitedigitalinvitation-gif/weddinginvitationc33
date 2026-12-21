@@ -330,8 +330,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 /* =====================================================================
    RSVP + GUESTBOOK: always on the page (no pop-ups), same paper-and-gold look
    ===================================================================== */
-.rsvc,.gbc{position:relative;max-width:620px;margin:2rem auto 0;padding:2.2rem 1.6rem 1.8rem;background:#fffdfb;border:1px solid var(--gold);box-shadow:0 22px 50px #650d2b26,inset 0 0 0 5px #d6b47726;text-align:left;color:var(--wine)}
-.gbc{max-width:520px}
+.rsvc{position:relative;max-width:620px;margin:2rem auto 0;padding:2.2rem 1.6rem 1.8rem;background:#fffdfb;border:1px solid var(--gold);box-shadow:0 22px 50px #650d2b26,inset 0 0 0 5px #d6b47726;text-align:left;color:var(--wine)}
 #rsvpForm label.field-label{display:block;margin:1.05rem 0 .45rem;color:var(--ruby);font:500 .72rem/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 #rsvpForm>label.field-label:first-child{margin-top:0}
 #rsvpForm .required{color:var(--crimson)}
@@ -340,17 +339,12 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 .rsvp-options{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin:.55rem 0 1.2rem}
 .rsvp-options label{display:inline-flex;align-items:center;gap:.45rem;color:var(--wine);font:400 .9rem/1.5 var(--sans);cursor:pointer}
 .rsvp-options input{accent-color:var(--crimson);width:17px;height:17px}
-#rsvpStatus,.gbs{min-height:1.6em;margin:.8rem 0 .4rem;font:italic 500 1.05rem/1.5 var(--serif);color:var(--crimson);text-align:center}
-.gbs.ok{color:#176b32}
-#rsvpSend,#gbSend{width:100%}
-#rsvpSend:disabled,#gbSend:disabled{opacity:.6;cursor:wait}
-#gbForm label{display:block;margin:1rem 0 .4rem;color:var(--ruby)}
-#gbForm>label:first-child{margin-top:0}
-#gbForm input,#gbForm textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--gold);border-radius:0;background:#fff;color:var(--wine);font:500 1.15rem/1.5 var(--serif);resize:vertical}
-#gbForm textarea{min-height:130px}
-#rsvpDone,#gbDone{text-align:center}
-#rsvpDone .lead,#gbDone .lead{margin:.6rem 0 1.4rem}
-@media(max-width:480px){.rsvc,.gbc{padding:2rem 1rem 1.4rem}.rsvp-options{gap:.55rem .9rem}}
+#rsvpStatus{min-height:1.6em;margin:.8rem 0 .4rem;font:italic 500 1.05rem/1.5 var(--serif);color:var(--crimson);text-align:center}
+#rsvpSend{width:100%}
+#rsvpSend:disabled{opacity:.6;cursor:wait}
+#rsvpDone{text-align:center}
+#rsvpDone .lead{margin:.6rem 0 1.4rem}
+@media(max-width:480px){.rsvc{padding:2rem 1rem 1.4rem}.rsvp-options{gap:.55rem .9rem}}
 
 /* ---- wedding animation: rings that slide together, heart that draws itself ---- */
 .rings{display:block;width:96px;margin:0 auto 1rem;overflow:visible}
@@ -360,7 +354,6 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 .rings.in .r1,.rings.in .r2{transform:none}
 .rings .dia{fill:var(--gold);animation:glint 3s ease-in-out 2s infinite}
 @keyframes glint{50%{opacity:.3}}
-.heart-orn{display:block;width:34px;margin:0 auto 1rem;fill:none;stroke:var(--crimson);stroke-width:2.4;animation:beat 2.6s ease-in-out infinite}
 .cal .hit svg path{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.4s .5s ease}
 .cal.in .hit svg path{stroke-dashoffset:0}
 
@@ -528,7 +521,7 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
             <label><input type="radio" name="relation" value="Both"> Both</label>
           </div>
 
-          <label class="field-label" for="rsvpMessage">Message for the couple</label>
+          <label class="field-label" for="rsvpMessage">Write Your wishes</label>
           <textarea id="rsvpMessage" maxlength="1500" rows="4" placeholder="Share a message for the couple (optional)"></textarea>
 
           <p id="rsvpStatus" role="status" aria-live="polite"></p>
@@ -549,30 +542,6 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
       <h2>Order of the Day</h2>
       <div class="sep" aria-hidden="true">◆</div>
       <ol class="tl" id="tl"></ol>
-    </div>
-  </section>
-
-  <section id="guestbook" class="sec blush">
-    <div class="w">
-      <svg class="heart-orn" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 54C10 38 3 27 3 17 3 9 9 3 17 3c6 0 11 3 15 9C36 6 41 3 47 3c8 0 14 6 14 14 0 10-7 21-29 37z"/></svg>
-      <p class="up lab">Guestbook</p>
-      <h2 id="gbT">Leave a Message</h2>
-      <div class="sep" aria-hidden="true">◆</div>
-      <div class="gbc">
-        <form id="gbForm" novalidate>
-          <label class="up" for="gbName">Your name</label>
-          <input id="gbName" maxlength="100" autocomplete="name" required>
-          <label class="up" for="gbMsg">Your wishes</label>
-          <textarea id="gbMsg" maxlength="3000" rows="5" required></textarea>
-          <p class="gbs" id="gbStatus" role="status" aria-live="polite"></p>
-          <button class="btn solid" id="gbSend" type="submit">Send Message</button>
-        </form>
-        <div id="gbDone" hidden>
-          <p class="script">Thank you</p>
-          <p class="lead">Your message has been sent with love. It means so much to us.</p>
-          <button class="btn" id="gbClose" type="button">Write another message</button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1061,38 +1030,7 @@ function rsvp(cfg){
   }catch(err){console.error('ENKUVITE RSVP:',err)}
 }
 
-/* ---- guestbook: inline "Leave a Message" form, sends to the EnkuVite Worker ---- */
-function guestbook(cfg){
-  try{
-    const g=cfg.guestbook||{},ep=safe(g.endpoint),id=String(g.invitationId||'').trim();
-    const form=$('#gbForm');
-    if(!form)return;
-    if(!ep||!/^C[0-9]{1,20}$/.test(id)){dropSec('guestbook');return}
-    const nm=$('#gbName'),ms=$('#gbMsg'),st=$('#gbStatus'),go=$('#gbSend'),done=$('#gbDone');
-    let busy=false;
-    const say=(t,ok)=>{st.textContent=t||'';st.className='gbs'+(ok?' ok':'')};
-    if(!nm.value){const to=new URLSearchParams(location.search).get('to');if(to)nm.value=to.slice(0,100)}
-    $('#gbClose').onclick=()=>{form.hidden=false;done.hidden=true;say('');ms.focus({preventScroll:true})};
-    form.addEventListener('submit',async e=>{
-      e.preventDefault();if(busy)return;
-      const name=nm.value.trim(),message=ms.value.trim();
-      if(!name||!message){say('Please write your name and your message.');return}
-      busy=true;go.disabled=true;say('Sending…');
-      const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
-      try{
-        const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({invitation_id:id,guest_name:name,message}),signal:ctl.signal});
-        let d={};try{d=await r.json()}catch{}
-        if(r.ok&&d.success){ms.value='';say('');form.hidden=true;done.hidden=false}
-        else say(r.status===429?'Too many messages. Please try again in a minute.':
-          (d.error&&r.status<500?d.error:'Something went wrong. Please try again.'));
-      }catch{say('Could not send. Please check your connection and try again.')}
-      finally{clearTimeout(timer);busy=false;go.disabled=false}
-    });
-  }catch(err){console.error('ENKUVITE guestbook:',err)}
-}
-
-/* ---- wedding animation: soft rose petals drifting down the page ---- */
+/* ---- wedding animation: white flowers drifting down the page ---- */
 let petalsOn=0;
 function petals(){
   if(petalsOn||reduced)return;petalsOn=1;
@@ -1102,8 +1040,7 @@ function petals(){
   const g=c.getContext('2d'),dpr=Math.min(devicePixelRatio||1,1.5);let W,H;
   const fit=()=>{W=innerWidth;H=innerHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0)};
   fit();addEventListener('resize',fit);
-  const cols=['#e07b95','#f4b9c7','#b3274d','#f8dde4','#d6b477'];
-  const mk=fresh=>({x:Math.random()*W,y:fresh?-20-Math.random()*H*.6:Math.random()*H,s:5+Math.random()*7,v:.35+Math.random()*.7,w:.5+Math.random()*1.1,p:Math.random()*6.3,r:Math.random()*6.3,rv:(Math.random()-.5)*.03,a:.5+Math.random()*.4,c:cols[(Math.random()*cols.length)|0]});
+  const mk=fresh=>({x:Math.random()*W,y:fresh?-20-Math.random()*H*.6:Math.random()*H,s:6+Math.random()*7,v:.35+Math.random()*.7,w:.5+Math.random()*1.1,p:Math.random()*6.3,r:Math.random()*6.3,rv:(Math.random()-.5)*.03,a:.78+Math.random()*.2});
   const P=Array.from({length:Math.max(10,Math.min(24,Math.round(innerWidth/42)))},()=>mk(1));
   (function f(){
     if(!c.isConnected)return;
@@ -1112,10 +1049,11 @@ function petals(){
       q.y+=q.v;q.p+=.018;q.r+=q.rv;q.x+=Math.sin(q.p*q.w)*.6+.12;
       if(q.y>H+20||q.x>W+30){Object.assign(q,mk(1));q.y=-20}
       if(q.x<-30)q.x=W+20;
-      g.save();g.translate(q.x,q.y);g.rotate(q.r);g.scale(Math.abs(Math.cos(q.p*1.3))*.75+.25,1);
-      g.globalAlpha=q.a;g.fillStyle=q.c;g.beginPath();
-      g.moveTo(0,-q.s);g.bezierCurveTo(q.s*.95,-q.s*.55,q.s*.8,q.s*.55,0,q.s);g.bezierCurveTo(-q.s*.8,q.s*.55,-q.s*.95,-q.s*.55,0,-q.s);
-      g.fill();g.restore();
+      g.save();g.translate(q.x,q.y);g.rotate(q.r);g.scale(1,Math.abs(Math.cos(q.p*1.3))*.55+.45);
+      g.globalAlpha=q.a;g.shadowColor='rgba(110,20,50,.38)';g.shadowBlur=5;g.shadowOffsetY=1;
+      g.fillStyle='#fff';g.strokeStyle='rgba(214,180,119,.65)';g.lineWidth=.7;
+      for(let k=0;k<5;k++){g.save();g.rotate(k*1.2566);g.beginPath();g.ellipse(0,-q.s*.58,q.s*.4,q.s*.62,0,0,6.2832);g.fill();g.stroke();g.restore()}
+      g.shadowColor='transparent';g.fillStyle='#e9c46a';g.beginPath();g.arc(0,0,q.s*.2,0,6.2832);g.fill();g.restore();
     }
     requestAnimationFrame(f);
   })();
@@ -1126,7 +1064,7 @@ function petals(){
     const cfg=JSON.parse($('#config').textContent);
     cfg.guestbook=Object.assign({},cfg.guestbook,{invitationId:typeof INVITATION_ID!=='undefined'?INVITATION_ID:''});
     applyEventFile(cfg);
-    render(cfg);calGrid(cfg);countdown(cfg);calendar(cfg);lightbox();observe();rsvp(cfg);guestbook(cfg);
+    render(cfg);calGrid(cfg);countdown(cfg);calendar(cfg);lightbox();observe();rsvp(cfg);
     envelope(music(cfg));particles();rail();setupCard(cfg);
     $('#loader').hidden=true;
   }catch(err){
