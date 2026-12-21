@@ -842,7 +842,7 @@ function countdown(cfg){
   const {s,e,ok}=T0(cfg.event);if(!ok)return;
   const sets=$$('.clock').map(c=>{const cells=(c.closest('#day')?['Days','Hours','Minutes']:['Days','Hours','Minutes','Seconds']).map(k=>{const b=h('b',{textContent:'00'});c.append(h('div',{},b,h('small',{textContent:k})));return b});return{c,cells,m:c.nextElementSibling}});
   const tick=()=>{const now=Date.now(),t=Math.max(0,Math.floor((s-now)/1000));
-    sets.forEach(({c,cells,m})=>{[t/86400,t/3600%24,t/60%60,t%60].forEach((v,i)=>{const n=String(Math.floor(v)).padStart(2,'0'),c=cells[i];if(c.textContent!==n){c.textContent=n;c.classList.remove('tk');void c.offsetWidth;c.classList.add('tk')}});
+    sets.forEach(({c,cells,m})=>{[t/86400,t/3600%24,t/60%60,t%60].slice(0,cells.length).forEach((v,i)=>{const n=String(Math.floor(v)).padStart(2,'0'),c=cells[i];if(c.textContent!==n){c.textContent=n;c.classList.remove('tk');void c.offsetWidth;c.classList.add('tk')}});
       if(now>=s){c.hidden=true;if(m?.classList.contains('cmsg')){m.hidden=false;m.textContent=now<e?'Today is the day!':'Thank you for celebrating with us.'}}})};
   setInterval(tick,1000);tick();
 }
